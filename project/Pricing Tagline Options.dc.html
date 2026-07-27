@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; background: #F6F7FB; }
+  a, a:hover { color: inherit; }
+  .card-shell { background:#fff; border-radius:24px; border:2px solid #E5E7EB; box-shadow: 0 10px 30px -20px rgba(0,0,0,0.15); padding:32px; }
+</style>
+</helmet>
+
+<section style="padding:48px 32px;">
+  <div style="max-width:1400px; margin:0 auto;">
+    <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:8px;">
+      <span style="display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; background:#00BFFF; color:#fff; font-size:12px; font-weight:700;">Turn 2</span>
+      <h1 style="font-size:24px; font-weight:700; color:#0B1220;">Thêm 6 biến thể theo hướng banner 1b</h1>
+    </div>
+    <p style="color:#6B7280; font-size:14px; margin-bottom:32px;">Cùng bố cục 2 cột (text bên trái, giá bên phải) như 1b, khác nhau ở màu nền, viền, typography và micro-detail.</p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:24px; margin-bottom:56px;">
+      {{ card2a }}
+      {{ card2b }}
+      {{ card2c }}
+      {{ card2d }}
+      {{ card2e }}
+      {{ card2f }}
+    </div>
+
+    <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:8px;">
+      <span style="display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; background:#9CA3AF; color:#fff; font-size:12px; font-weight:700;">Turn 1</span>
+      <h1 style="font-size:24px; font-weight:700; color:#0B1220;">Tagline "Chỉ xK/ngày" — 6 phương án</h1>
+    </div>
+    <p style="color:#6B7280; font-size:14px; margin-bottom:32px;">Mỗi option là card Gói Phát Triển trong cùng bố cục hiện tại, khác nhau ở cách hiển thị dòng "Chỉ 5K/ngày để quản lý nhẹ nhàng".</p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:24px;">
+      {{ card1a }}
+      {{ card1b }}
+      {{ card1c }}
+      {{ card1d }}
+      {{ card1e }}
+      {{ card1f }}
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this._icons(); }
+  componentDidUpdate() { this._icons(); }
+  _icons() { if (window.lucide) requestAnimationFrame(() => window.lucide.createIcons()); }
+
+  benefits = [
+    "Tất cả các tính năng của Gói Khởi Nghiệp",
+    "Thông báo tự động tình trạng trước xử lý",
+    "Thông báo tự động khi đồ xong",
+    "Gửi OTP xác minh khi giao đồ",
+    "Hỗ trợ ưu tiên"
+  ];
+
+  _shell(id, label, taglineNode) {
+    const R = React.createElement;
+    return R("div", { id, style: { width: 340, position: "relative" } },
+      R("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 12 } },
+        R("span", { style: { display: "inline-flex", alignItems: "center", padding: "3px 10px", borderRadius: 999, background: "#00BFFF", color: "#fff", fontSize: 11, fontWeight: 700 } }, id),
+        R("span", { style: { fontSize: 12, color: "#6B7280", fontWeight: 500 } }, label)
+      ),
+      R("div", { className: "card-shell" },
+        R("div", { style: { display: "inline-flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, borderRadius: 16, marginBottom: 16, background: "linear-gradient(135deg,#A855F7,#EC4899)" } },
+          R("i", { "data-lucide": "building-2", style: { width: 28, height: 28, color: "#fff" } })
+        ),
+        R("h3", { style: { fontSize: 24, fontWeight: 700, color: "#111827", marginBottom: 4 } }, "Gói Phát Triển"),
+        R("p", { style: { fontSize: 13, color: "#6B7280", marginBottom: 16 } }, "> 150 đơn / tháng"),
+        R("p", { style: { fontSize: 13, color: "#4B5563", marginBottom: 20, lineHeight: 1.5 } }, "Giải pháp dành cho các tiệm đang phát triển, lượng đơn nhiều cần quản lý tập trung"),
+        R("div", { style: { marginBottom: 20, paddingBottom: 20, borderBottom: "1px solid #E5E7EB" } },
+          R("div", { style: { display: "flex", alignItems: "baseline", gap: 4 } },
+            R("span", { style: { fontSize: 36, fontWeight: 700, color: "#A855F7" } }, "150.000đ")
+          ),
+          R("div", { style: { fontSize: 13, color: "#6B7280", marginTop: 4 } }, "/ tháng / cửa hàng"),
+          taglineNode
+        ),
+        R("div", { style: { display: "flex", flexDirection: "column", gap: 10, marginBottom: 24 } },
+          this.benefits.map((b, i) => R("div", { key: i, style: { display: "flex", alignItems: "flex-start", gap: 10 } },
+            R("i", { "data-lucide": "check", style: { width: 18, height: 18, color: "#A855F7", flexShrink: 0, marginTop: 2 } }),
+            R("span", { style: { fontSize: 13, color: "#374151" } }, b)
+          ))
+        ),
+        R("button", { style: { width: "100%", padding: "12px 0", borderRadius: 12, fontWeight: 600, color: "#fff", background: "linear-gradient(135deg,#A855F7,#EC4899)", border: "none", cursor: "pointer" } }, "Bắt đầu ngay →")
+      )
+    );
+  }
+
+  renderVals() {
+    const R = React.createElement;
+
+    // 1a — Pill highlight với icon coffee + gradient nền accent
+    const t1a = R("div", { style: { marginTop: 12, display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 999, background: "linear-gradient(135deg, rgba(0,191,255,0.12), rgba(0,230,184,0.12))", border: "1px solid rgba(0,191,255,0.25)" } },
+      R("span", { style: { fontSize: 14 } }, "☕"),
+      R("span", { style: { fontSize: 13, fontWeight: 600, color: "#00A88A" } }, "Chỉ 5K/ngày để quản lý nhẹ nhàng")
+    );
+
+    // 1b — Banner rộng full-width, nền gradient nhạt, chữ giá 5K lớn nổi bật
+    const t1b = R("div", { style: { marginTop: 14, padding: "12px 14px", borderRadius: 12, background: "linear-gradient(135deg, #E6F9FF, #E6FBF6)", border: "1px dashed #00BFFF" } },
+      R("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+        R("div", null,
+          R("div", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5, color: "#0369A1", fontWeight: 700 } }, "Rẻ như một ly trà đá"),
+          R("div", { style: { fontSize: 13, color: "#4B5563", marginTop: 2 } }, "quản lý nhẹ nhàng mỗi ngày")
+        ),
+        R("div", { style: { textAlign: "right" } },
+          R("span", { style: { fontSize: 22, fontWeight: 800, color: "#00BFFF" } }, "5K"),
+          R("span", { style: { fontSize: 12, color: "#6B7280" } }, "/ngày")
+        )
+      )
+    );
+
+    // 1c — Tag "≈" style dạng chip xanh với check icon
+    const t1c = R("div", { style: { marginTop: 12, display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 10, background: "#F0FDF4", border: "1px solid #86EFAC" } },
+      R("div", { style: { width: 20, height: 20, borderRadius: "50%", background: "#10B981", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 } },
+        R("i", { "data-lucide": "check", style: { width: 12, height: 12, color: "#fff" } })
+      ),
+      R("span", { style: { fontSize: 13, color: "#065F46" } },
+        R("span", { style: { fontWeight: 700 } }, "≈ 5.000đ/ngày "),
+        "— nhẹ như một ly cà phê"
+      )
+    );
+
+    // 1d — Emphasis inline với số lớn + underline gradient
+    const t1d = R("div", { style: { marginTop: 14, fontSize: 14, color: "#4B5563", lineHeight: 1.5 } },
+      "Tương đương chỉ ",
+      R("span", { style: { fontSize: 22, fontWeight: 800, backgroundImage: "linear-gradient(135deg,#00BFFF,#00E6B8)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", padding: "0 2px" } }, "5.000đ/ngày"),
+      R("br", null),
+      R("span", { style: { fontSize: 13 } }, "để quản lý tiệm nhẹ nhàng")
+    );
+
+    // 1e — Icon coffee lớn bên trái + text bên phải, layout 2-col
+    const t1e = R("div", { style: { marginTop: 14, display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 12, background: "#FFF7ED", border: "1px solid #FED7AA" } },
+      R("div", { style: { width: 40, height: 40, borderRadius: 10, background: "linear-gradient(135deg,#F59E0B,#EF4444)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 20 } }, "☕"),
+      R("div", { style: { flex: 1 } },
+        R("div", { style: { fontSize: 16, fontWeight: 700, color: "#7C2D12" } }, "Chỉ 5.000đ / ngày"),
+        R("div", { style: { fontSize: 12, color: "#9A3412" } }, "để quản lý tiệm nhẹ nhàng")
+      )
+    );
+
+    // 1f — Ribbon/label kéo dài cạnh trái card
+    const t1f = R("div", { style: { marginTop: 14, position: "relative", padding: "10px 12px 10px 14px", borderRadius: "0 12px 12px 0", background: "linear-gradient(90deg, rgba(0,191,255,0.15), rgba(0,191,255,0.02))", borderLeft: "3px solid #00BFFF" } },
+      R("div", { style: { display: "flex", alignItems: "baseline", gap: 6 } },
+        R("span", { style: { fontSize: 11, textTransform: "uppercase", color: "#0369A1", fontWeight: 700, letterSpacing: 0.5 } }, "Chỉ"),
+        R("span", { style: { fontSize: 24, fontWeight: 800, color: "#00BFFF" } }, "5K"),
+        R("span", { style: { fontSize: 12, color: "#6B7280" } }, "/ ngày")
+      ),
+      R("div", { style: { fontSize: 12, color: "#4B5563", marginTop: 2 } }, "để quản lý tiệm nhẹ nhàng ✨")
+    );
+
+    // ===== Turn 2: biến thể theo hướng 1b =====
+
+    // 2a — Nền tối gradient xanh-tím, text sáng, giá vàng nổi bật
+    const t2a = R("div", { style: { marginTop: 14, padding: "12px 14px", borderRadius: 12, background: "linear-gradient(135deg, #0B1220, #1E3A8A)", border: "1px solid #1E40AF" } },
+      R("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+        R("div", null,
+          R("div", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5, color: "#93C5FD", fontWeight: 700 } }, "Rẻ như một ly trà đá"),
+          R("div", { style: { fontSize: 13, color: "#CBD5E1", marginTop: 2 } }, "quản lý nhẹ nhàng mỗi ngày")
+        ),
+        R("div", { style: { textAlign: "right" } },
+          R("span", { style: { fontSize: 22, fontWeight: 800, color: "#FBBF24" } }, "5K"),
+          R("span", { style: { fontSize: 12, color: "#94A3B8" } }, "/ngày")
+        )
+      )
+    );
+
+    // 2b — Nền solid tím nhạt match theme card, giá to hơn với đơn vị đ
+    const t2b = R("div", { style: { marginTop: 14, padding: "14px 16px", borderRadius: 12, background: "#FAF5FF", border: "1px solid #E9D5FF" } },
+      R("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+        R("div", null,
+          R("div", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5, color: "#7C3AED", fontWeight: 700 } }, "Quá hời"),
+          R("div", { style: { fontSize: 13, color: "#4B5563", marginTop: 2 } }, "quản lý tiệm nhẹ nhàng")
+        ),
+        R("div", { style: { textAlign: "right", display: "flex", alignItems: "baseline", gap: 2 } },
+          R("span", { style: { fontSize: 28, fontWeight: 800, color: "#A855F7", lineHeight: 1 } }, "5.000"),
+          R("span", { style: { fontSize: 13, color: "#6B7280" } }, "đ/ngày")
+        )
+      )
+    );
+
+    // 2c — Split card: nửa trái nền trắng, nửa phải nền màu accent
+    const t2c = R("div", { style: { marginTop: 14, borderRadius: 12, overflow: "hidden", border: "1px solid #E5E7EB", display: "flex" } },
+      R("div", { style: { flex: 1, padding: "12px 14px", background: "#fff" } },
+        R("div", { style: { fontSize: 11, textTransform: "uppercase", letterSpacing: 0.5, color: "#00A88A", fontWeight: 700 } }, "Rẻ như trà đá"),
+        R("div", { style: { fontSize: 12, color: "#4B5563", marginTop: 2 } }, "quản lý nhẹ nhàng")
+      ),
+      R("div", { style: { padding: "12px 14px", background: "linear-gradient(135deg,#00BFFF,#00E6B8)", color: "#fff", textAlign: "center", minWidth: 90, display: "flex", flexDirection: "column", justifyContent: "center" } },
+        R("div", { style: { fontSize: 22, fontWeight: 800, lineHeight: 1 } }, "5K"),
+        R("div", { style: { fontSize: 11, opacity: 0.9, marginTop: 2 } }, "/ngày")
+      )
+    );
+
+    // 2d — Banner với icon coffee bên trái + text giữa + giá phải (3-col)
+    const t2d = R("div", { style: { marginTop: 14, padding: "10px 14px", borderRadius: 12, background: "linear-gradient(135deg, #FFF7ED, #FEF3C7)", border: "1px solid #FED7AA", display: "flex", alignItems: "center", gap: 12 } },
+      R("div", { style: { width: 36, height: 36, borderRadius: 10, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, flexShrink: 0 } }, "☕"),
+      R("div", { style: { flex: 1 } },
+        R("div", { style: { fontSize: 12, fontWeight: 700, color: "#7C2D12" } }, "Rẻ như một ly cà phê"),
+        R("div", { style: { fontSize: 11, color: "#9A3412", marginTop: 1 } }, "quản lý nhẹ nhàng")
+      ),
+      R("div", { style: { textAlign: "right" } },
+        R("span", { style: { fontSize: 20, fontWeight: 800, color: "#EA580C" } }, "5K"),
+        R("span", { style: { fontSize: 11, color: "#9A3412" } }, "/ngày")
+      )
+    );
+
+    // 2e — Minimal, không nền, chỉ border-top dashed, text nhấn màu tím theo card
+    const t2e = R("div", { style: { marginTop: 14, paddingTop: 14, borderTop: "1px dashed #D1D5DB" } },
+      R("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
+        R("div", null,
+          R("div", { style: { fontSize: 12, color: "#6B7280" } }, "Rẻ như một ly trà đá"),
+          R("div", { style: { fontSize: 11, color: "#9CA3AF", marginTop: 1 } }, "quản lý nhẹ nhàng mỗi ngày")
+        ),
+        R("div", { style: { textAlign: "right", display: "flex", alignItems: "baseline", gap: 3 } },
+          R("span", { style: { fontSize: 13, color: "#9CA3AF" } }, "≈"),
+          R("span", { style: { fontSize: 22, fontWeight: 800, color: "#A855F7" } }, "5K"),
+          R("span", { style: { fontSize: 11, color: "#6B7280" } }, "/ngày")
+        )
+      )
+    );
+
+    // 2f — Nền glass/blur với inner glow, badge "SAVE" nhỏ ở góc
+    const t2f = R("div", { style: { marginTop: 14, position: "relative", padding: "12px 14px", borderRadius: 12, background: "linear-gradient(135deg, rgba(168,85,247,0.08), rgba(236,72,153,0.08))", border: "1px solid rgba(168,85,247,0.25)", boxShadow: "inset 0 0 20px rgba(168,85,247,0.08)" } },
+      R("div", { style: { position: "absolute", top: -8, left: 12, padding: "2px 8px", borderRadius: 6, background: "#A855F7", color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: 0.5 } }, "TIẾT KIỆM"),
+      R("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 2 } },
+        R("div", null,
+          R("div", { style: { fontSize: 12, fontWeight: 600, color: "#6B21A8" } }, "Rẻ như một ly trà đá"),
+          R("div", { style: { fontSize: 11, color: "#7C3AED", marginTop: 2 } }, "quản lý tiệm nhẹ nhàng")
+        ),
+        R("div", { style: { textAlign: "right" } },
+          R("span", { style: { fontSize: 24, fontWeight: 800, backgroundImage: "linear-gradient(135deg,#A855F7,#EC4899)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" } }, "5K"),
+          R("span", { style: { fontSize: 11, color: "#7C3AED" } }, "/ngày")
+        )
+      )
+    );
+
+    return {
+      card2a: this._shell("2a", "Dark navy + giá vàng", t2a),
+      card2b: this._shell("2b", "Tím nhạt match card, giá dạng 5.000đ", t2b),
+      card2c: this._shell("2c", "Split 2 khối, giá nền accent", t2c),
+      card2d: this._shell("2d", "3-col có icon coffee", t2d),
+      card2e: this._shell("2e", "Minimal border-top dashed", t2e),
+      card2f: this._shell("2f", "Glass + badge TIẾT KIỆM", t2f),
+      card1a: this._shell("1a", "Pill accent gradient", t1a),
+      card1b: this._shell("1b", "Banner với giá bên phải", t1b),
+      card1c: this._shell("1c", "Chip xanh check icon", t1c),
+      card1d: this._shell("1d", "Inline emphasis lớn", t1d),
+      card1e: this._shell("1e", "Icon block coffee 2-col", t1e),
+      card1f: this._shell("1f", "Ribbon border-left", t1f),
+    };
+  }
+}
+</script>
+</body>
+</html>

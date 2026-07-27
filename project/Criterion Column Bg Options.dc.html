@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: rgba(220,225,235,0.3); margin: 0; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<section id="turn1" style="padding: 40px 24px;">
+  <div style="max-width: 1400px; margin: 0 auto;">
+    <h2 style="font-size: 20px; font-weight: 700; color: #0F172A; margin: 0 0 6px;">Cột "Tiêu chí" — background options</h2>
+    <p style="font-size: 14px; color: #64748B; margin: 0 0 32px;">4 phương án khác để cột tách khỏi background section. Chọn 2a → 2d.</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+      {{ optionA }}
+      {{ optionB }}
+      {{ optionC }}
+      {{ optionD }}
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  ROWS = [
+    { criterion: "Phù hợp cho ngành giặt ủi",
+      tc: "Có, xây dựng riêng cho ngành giặt ủi, vệ sinh đồ",
+      pos: "Không, chỉ phục vụ cho ngành bán lẻ chung chung" },
+    { criterion: "Chi phí máy móc đầu vào",
+      tc: "Không cần - chỉ dùng điện thoại",
+      pos: "Thường bắt buộc mua máy POS hàng triệu đồng" },
+    { criterion: "Thiết lập ban đầu",
+      tc: "Ai cũng có thể cài đặt nhanh chóng trong vài phút",
+      pos: "Cần nhân viên hỗ trợ và mất nhiều thời gian" }
+  ];
+
+  BGS = [
+    { id: "2a", label: "Slate đậm hơn", desc: "#CBD3DB — vẫn neutral nhưng đậm hơn 1 bậc, tách rõ khỏi section", headerBg: "#CBD3DB", headerColor: "#0F172A", cellBg: "#F1F4F7" },
+    { id: "2b", label: "Xanh nhạt lạnh", desc: "#DBEAFE — hint xanh mát, đồng bộ với brand blue", headerBg: "#DBEAFE", headerColor: "#0F172A", cellBg: "#EFF6FF" },
+    { id: "2c", label: "Cream / warm", desc: "#F5EFE0 — tone ấm, tạo tương phản với brand blue/green", headerBg: "#F5EFE0", headerColor: "#0F172A", cellBg: "#FDFAF3" },
+    { id: "2d", label: "Dark navy", desc: "#0F172A với chữ trắng — cột trọng lượng cao, nhấn mạnh", headerBg: "#0F172A", headerColor: "#fff", cellBg: "#F8FAFC" }
+  ];
+
+  componentDidMount() { this._icons(); }
+  componentDidUpdate() { this._icons(); }
+  _icons() { if (window.lucide) window.lucide.createIcons(); }
+
+  _renderTable(v) {
+    const R = React.createElement;
+    return R("div", { id: v.id, style: { flex: "0 0 620px" } },
+      R("div", { style: { display: "inline-flex", alignItems: "center", gap: 8, padding: "4px 10px", borderRadius: 999, background: "#0F172A", color: "#fff", fontSize: 12, fontWeight: 700, marginBottom: 8 } }, v.id),
+      R("h3", { style: { fontSize: 16, fontWeight: 700, color: "#0F172A", margin: "0 0 4px" } }, v.label),
+      R("p", { style: { fontSize: 13, color: "#64748B", margin: "0 0 14px", lineHeight: 1.5 } }, v.desc),
+      R("div", { style: { borderRadius: 16, overflow: "hidden", border: "1px solid #E5E7EB", background: "#fff", boxShadow: "0 20px 50px -20px rgba(15,23,42,0.18), 0 8px 24px -12px rgba(15,23,42,0.1)" } },
+        // Header row
+        R("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", color: "#fff" } },
+          R("div", { style: { padding: "14px 16px", background: v.headerBg, color: v.headerColor, fontSize: 15, fontWeight: 700 } }, "Tiêu chí"),
+          R("div", { style: { padding: "14px 16px", background: "linear-gradient(135deg,#00BFFF,#00E6B8)", textAlign: "center", fontSize: 15, fontWeight: 700, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6 } },
+            R("i", { "data-lucide": "sparkles", style: { width: 16, height: 16 } }), "TinyClean"
+          ),
+          R("div", { style: { padding: "14px 16px", background: "#0F172A", textAlign: "center", fontSize: 15, fontWeight: 700 } }, "Khác")
+        ),
+        // Rows
+        this.ROWS.map((r, i) => R("div", { key: i, style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", borderTop: "1px solid #F1F5F9" } },
+          R("div", { style: { padding: "12px 16px", background: v.cellBg, color: "#0F172A", fontSize: 14, fontWeight: 600 } }, r.criterion),
+          R("div", { style: { padding: "12px 16px", background: i % 2 === 0 ? "rgba(0,230,184,0.04)" : "rgba(0,230,184,0.07)", color: "#065F46", fontSize: 14, display: "flex", gap: 6, alignItems: "flex-start" } },
+            R("i", { "data-lucide": "check", style: { width: 16, height: 16, color: "#10B981", flexShrink: 0, marginTop: 2 } }),
+            R("span", null, r.tc)
+          ),
+          R("div", { style: { padding: "12px 16px", color: "#6B7280", fontSize: 14, display: "flex", gap: 6, alignItems: "flex-start" } },
+            R("i", { "data-lucide": "x", style: { width: 16, height: 16, color: "#9CA3AF", flexShrink: 0, marginTop: 2 } }),
+            R("span", null, r.pos)
+          )
+        ))
+      )
+    );
+  }
+
+  renderVals() {
+    return {
+      optionA: this._renderTable(this.BGS[0]),
+      optionB: this._renderTable(this.BGS[1]),
+      optionC: this._renderTable(this.BGS[2]),
+      optionD: this._renderTable(this.BGS[3])
+    };
+  }
+}
+</script>
+</body>
+</html>
