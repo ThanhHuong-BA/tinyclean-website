@@ -1,0 +1,41 @@
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #0B1220; background: #fff; }
+
+.text-gradient {
+  background: linear-gradient(135deg, #00BFFF, #00E6B8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.btn-electric {
+  background: linear-gradient(135deg, #00BFFF, #66FFDD);
+  color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(0,191,255,0.3);
+  transition: all .3s;
+}
+.btn-electric:hover { filter: brightness(1.05); transform: scale(1.03); }
+
+.btn-lift { transition: all .3s; }
+.btn-lift:hover { transform: scale(1.03); filter: brightness(1.05); }
+
+.gradient-dark { background: linear-gradient(135deg, #0B1220, #1A2340); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes progress { from { width: 0 } to { width: 100% } }
+.animate-progress { animation: progress 4s linear; }
+
+a, a:hover { color: inherit; }
+a.btn-electric, a.btn-electric:hover { color: #fff; }
+
+/* Feature phone-mockup image swipe */
+.feat-slide {
+  transition: transform 400ms, opacity 400ms;
+}
+
+/* Mobile accordion expand */
+.feat-mobile-panel {
+  transition: max-height .5s ease-in-out, opacity .5s ease-in-out;
+}
