@@ -206,7 +206,7 @@ const COMPARE_ROWS = {
     { criterion: "Thiết lập ban đầu", tc: "Ai cũng có thể cài đặt nhanh chóng trong vài phút", pos: "Cần nhân viên hỗ trợ và mất nhiều thời gian cài đặt do máy móc phức tạp" },
     { criterion: "Bắt đầu", tc: "Miễn phí", pos: "Trả phí 1 năm ngay từ đầu" },
     { criterion: "Cam kết", tc: "Linh hoạt 6 tháng - 1 năm", pos: "Bắt buộc 1-3 năm" },
-    { criterion: "Hỗ trợ & nâng cấp", tc: "Đội ngũ hiểu ngành, tiếp nhận và cải tiến nhanh trong vài tuần. Cam kết không bỏ rơi tiệm nhỏ như các phần mềm phổ thông", pos: "Phục vụ cho nhiều ngành nên nhu cầu của ngành giặt ủi không phải ưu tiên do đó hỗ trợ lâu, yêu cầu cải tiến khó được đáp ứng" }
+    { criterion: "Hỗ trợ & nâng cấp", tc: "Đội ngũ hiểu ngành, tiếp nhận và cải tiến nhanh - trong tuần hoặc trong ngày tùy trường hợp. Cam kết không bỏ rơi tiệm nhỏ như các phần mềm phổ thông.", pos: "Phục vụ cho nhiều ngành nên nhu cầu của ngành giặt ủi không phải ưu tiên, do đó hỗ trợ lâu - thường trong vòng vài tháng, yêu cầu cải tiến khó được đáp ứng." }
   ],
   en: [
     { criterion: "Purpose-built for laundry", tc: "Yes, designed specifically for laundry & cleaning shops", pos: "No, serves generic retail only" },
@@ -214,7 +214,7 @@ const COMPARE_ROWS = {
     { criterion: "Initial setup", tc: "Ready in minutes, easy to use", pos: "Time-consuming setup due to complex hardware" },
     { criterion: "Getting started", tc: "Free", pos: "Paid from day one" },
     { criterion: "Commitment", tc: "Flexible 6 months - 1 year", pos: "Usually 1-3 year lock-in" },
-    { criterion: "Support & improvements", tc: "Industry-savvy team, ships fixes and improvements within weeks. Never abandons small shops the way generic software does", pos: "Generic software serves many industries; laundry needs aren't prioritized, so support is slow and improvement requests rarely get shipped" }
+    { criterion: "Support & improvements", tc: "Industry-savvy team, ships fixes and improvements fast - within days or weeks depending on the case. Never abandons small shops the way generic software does.", pos: "Generic software serves many industries, so laundry needs aren't prioritized - support usually takes months, and improvement requests rarely get shipped." }
   ]
 };
 
