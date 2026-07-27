@@ -751,20 +751,19 @@ function renderStepProgress(current, allDone) {
   return `
   <div class="bg-white">
     <div class="max-w-[560px] mx-auto px-4 py-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-start">
         ${steps.map((step, i) => {
           const stepNum = i + 1;
           const isDone = allDone || stepNum < current;
           const isActive = !allDone && stepNum === current;
+          const connectorDone = i < current || allDone;
           return `
-          <div class="flex items-center ${i === steps.length - 1 ? "" : "flex-1"}">
-            <div class="flex flex-col items-center gap-1">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold" style="background:${isDone || isActive ? "#00C8CA" : "white"};border:${isDone || isActive ? "none" : "2px solid #D1D5DB"};color:${isDone || isActive ? "white" : "#9CA3AF"};">
-                ${isDone ? icon("check", "w-4 h-4") : stepNum}
-              </div>
-              <span class="text-xs whitespace-nowrap" style="color:${isDone || isActive ? "#00C8CA" : "#9CA3AF"};font-weight:${isActive ? 600 : 400};font-size:14px;">${step.label}</span>
+          ${i > 0 ? `<div class="flex-1" style="margin-top:15px;"><div class="h-0.5 rounded" style="background:${connectorDone ? "#00C8CA" : "#E5E7EB"};"></div></div>` : ""}
+          <div class="flex flex-col items-center gap-1 flex-shrink-0">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold" style="background:${isDone || isActive ? "#00C8CA" : "white"};border:${isDone || isActive ? "none" : "2px solid #D1D5DB"};color:${isDone || isActive ? "white" : "#9CA3AF"};">
+              ${isDone ? icon("check", "w-4 h-4") : stepNum}
             </div>
-            ${i < steps.length - 1 ? `<div class="flex-1 mx-2 mt-[-16px]"><div class="h-0.5 rounded" style="background:${(stepNum < current || allDone) ? "#00C8CA" : "#E5E7EB"};"></div></div>` : ""}
+            <span class="text-xs whitespace-nowrap" style="color:${isDone || isActive ? "#00C8CA" : "#9CA3AF"};font-weight:${isActive ? 600 : 400};font-size:14px;">${step.label}</span>
           </div>`;
         }).join("")}
       </div>
@@ -845,7 +844,7 @@ function renderStep1(tt, total) {
   ];
 
   const durTabs = DURATIONS.map(d => `
-    <button data-action="up-set-duration" data-duration="${d.v}" class="px-6 py-2 rounded-xl transition-all flex flex-col items-center whitespace-nowrap" style="min-width:160px;${d.v === state.up_billingDuration ? "background: linear-gradient(135deg,#00BFFF,#66FFDD);color:#fff;box-shadow:0 4px 12px rgba(0,191,255,0.3);" : "color:#6B7280;background:transparent;"}">
+    <button data-action="up-set-duration" data-duration="${d.v}" class="flex-1 md:flex-none md:min-w-[160px] px-6 py-2 rounded-xl transition-all flex flex-col items-center whitespace-nowrap" style="${d.v === state.up_billingDuration ? "background: linear-gradient(135deg,#00BFFF,#66FFDD);color:#fff;box-shadow:0 4px 12px rgba(0,191,255,0.3);" : "color:#6B7280;background:transparent;"}">
       <span class="text-sm font-semibold leading-tight">${d.label}</span>
       ${d.savings > 0
         ? `<span class="text-xs font-bold mt-1 px-2 py-0.5 rounded" style="${d.v === state.up_billingDuration ? "background:#fff;color:#059669;" : "background:#DCFCE7;color:#166534;"}">${up.save_prefix}${Math.round(d.savings / 1000)}K</span>`
@@ -898,29 +897,42 @@ function renderStep1(tt, total) {
   return `
   <div class="max-w-[1200px] mx-auto px-4">
     <div class="rounded-3xl overflow-hidden" style="background:#F9FAFB;border:1px solid #E5E7EB;">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 gap-3" style="background:#fff;border-bottom:1px solid #E5E7EB;">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xs flex-shrink-0" style="background: linear-gradient(135deg, #00BFFF, #00E6B8);">TG</div>
-          <div class="min-w-0">
-            <div class="text-sm font-semibold" style="color:#111827;">
-              <span class="truncate">${acc.shopName}</span>
-              <span class="text-xs font-normal ml-1.5 hidden md:inline" style="color:#9CA3AF;">${acc.email}</span>
+      ${(() => {
+        const avatarBlock = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-xs flex-shrink-0" style="background: linear-gradient(135deg, #00BFFF, #00E6B8);">TG</div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold" style="color:#111827;">
+                <span class="truncate">${acc.shopName}</span>
+                <span class="text-xs font-normal ml-1.5 hidden md:inline" style="color:#9CA3AF;">${acc.email}</span>
+              </div>
+              <div class="text-xs" style="color:#6B7280;">${up.current_plan}<span style="color:#374151;font-weight:600;">${acc.currentPlan}</span></div>
             </div>
-            <div class="text-xs" style="color:#6B7280;">${up.current_plan}<span style="color:#374151;font-weight:600;">${acc.currentPlan}</span></div>
+          </div>`;
+        const badge = !isFreePlan ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap" style="background:#DCFCE7;color:#166534;">${icon("gift", "w-3.5 h-3.5")}+${acc.daysLeft} ${up.bonus_days}</span>` : "";
+        const notYouBtn = `<button data-action="up-goto-entry" class="text-[11px] hover:underline flex-shrink-0" style="color:#9CA3AF;">${up.not_you}</button>`;
+        return `
+        <div style="background:#fff;border-bottom:1px solid #E5E7EB;">
+          <div class="hidden sm:flex sm:items-center justify-between px-6 py-4 gap-3">
+            ${avatarBlock}
+            <div class="flex items-center gap-3 flex-shrink-0">${badge}${notYouBtn}</div>
           </div>
-        </div>
-        <div class="flex items-center gap-3 flex-shrink-0">
-          ${!isFreePlan ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold" style="background:#DCFCE7;color:#166534;">${icon("gift", "w-3.5 h-3.5")}+${acc.daysLeft} ${up.bonus_days}</span>` : ""}
-          <button data-action="up-goto-entry" class="text-[11px] hover:underline" style="color:#9CA3AF;">${up.not_you}</button>
-        </div>
-      </div>
+          <div class="sm:hidden px-6 py-4 space-y-2">
+            <div class="flex items-center justify-between gap-3">
+              ${avatarBlock}
+              ${notYouBtn}
+            </div>
+            ${badge}
+          </div>
+        </div>`;
+      })()}
       <div class="px-6 py-8">
         <div class="text-center mb-6">
           <h1 class="text-2xl md:text-3xl font-bold mb-1" style="color:#111827;">${up.pick_duration}</h1>
           <p class="text-sm" style="color:#6B7280;">${up.pick_duration_sub}</p>
         </div>
         <div class="flex justify-center mb-8">
-          <div class="inline-flex items-center p-1.5 rounded-2xl shadow-md border border-gray-200 bg-white">${durTabs}</div>
+          <div class="w-full md:w-auto flex md:inline-flex items-center p-1.5 rounded-2xl shadow-md border border-gray-200 bg-white">${durTabs}</div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-6">${tierCards}</div>
       </div>
